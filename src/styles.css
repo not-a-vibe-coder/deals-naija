@@ -1,0 +1,661 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * NaijaDeals design system.
+ *
+ * The palette is the acid-on-black print system: true black surfaces, hard 1px
+ * hairline rules, acid chartreuse for action and warm bone for type. The brand
+ * token names are historical - `forest` is now the acid, `spark` the bone
+ * inversion and `cream` the black that sits under acid type.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ * Colours are hex so they match the landing page literals exactly.
+ */
+
+@theme inline {
+  /* The print system has one radius: barely there. Every rounded-* utility
+     resolves to the same 2px so no surface can drift back to a pill. */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand scale - use these for identity moments, not for every surface. */
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-mid: var(--forest-mid);
+  --color-forest-tint: var(--forest-tint);
+  --color-spark: var(--spark);
+  --color-spark-deep: var(--spark-deep);
+  --color-spark-tint: var(--spark-tint);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-coral: var(--coral);
+}
+
+:root {
+  /* Hard-edged print system: 2px is as round as anything structural gets. */
+  --radius: 0.125rem;
+
+  /* Brand. Acid is the action colour; bone is the second inversion. */
+  --forest-deep: #b8e500;
+  --forest: #d4ff2e;
+  --forest-mid: #b8e500;
+  --forest-tint: #161616;
+  --spark: #d4ff2e;
+  --spark-deep: #b8e500;
+  --spark-tint: #161616;
+  --cream: #0a0a0a;
+  --paper: #0a0a0a;
+  --ink: #f7f5ec;
+  --ink-soft: #8a8a82;
+  --coral: #ff6b3d;
+
+  /* Semantic */
+  --background: #0a0a0a;
+  --foreground: #f7f5ec;
+  --card: #111111;
+  --card-foreground: #f7f5ec;
+  --popover: #111111;
+  --popover-foreground: #f7f5ec;
+  --primary: #d4ff2e;
+  --primary-foreground: #0a0a0a;
+  --secondary: #161616;
+  --secondary-foreground: #f7f5ec;
+  --muted: #161616;
+  --muted-foreground: #8a8a82;
+  --accent: #d4ff2e;
+  --accent-foreground: #0a0a0a;
+  --destructive: #ff6b3d;
+  --destructive-foreground: #0a0a0a;
+  --border: #262626;
+  --input: #262626;
+  --ring: #d4ff2e;
+  --chart-1: #d4ff2e;
+  --chart-2: #f7f5ec;
+  --chart-3: #b8e500;
+  --chart-4: #8a8a82;
+  --chart-5: #ff6b3d;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #f7f5ec;
+  --sidebar-primary: #d4ff2e;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #161616;
+  --sidebar-accent-foreground: #f7f5ec;
+  --sidebar-border: #262626;
+  --sidebar-ring: #d4ff2e;
+}
+
+/* The marketplace is dark by default; the .dark class inherits the same
+   palette so a toggled theme never falls back to the old light system. */
+.dark {
+  --forest-tint: #161616;
+  --cream: #0a0a0a;
+  --paper: #050505;
+  --ink: #f7f5ec;
+  --ink-soft: #8a8a82;
+
+  --background: #0a0a0a;
+  --foreground: #f7f5ec;
+  --card: #111111;
+  --card-foreground: #f7f5ec;
+  --popover: #111111;
+  --popover-foreground: #f7f5ec;
+  --primary: #d4ff2e;
+  --primary-foreground: #0a0a0a;
+  --secondary: #161616;
+  --secondary-foreground: #f7f5ec;
+  --muted: #161616;
+  --muted-foreground: #8a8a82;
+  --accent: #d4ff2e;
+  --accent-foreground: #0a0a0a;
+  --destructive: #ff6b3d;
+  --destructive-foreground: #0a0a0a;
+  --border: #262626;
+  --input: #262626;
+  --ring: #d4ff2e;
+  --sidebar: #050505;
+  --sidebar-foreground: #f7f5ec;
+  --sidebar-primary: #d4ff2e;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #161616;
+  --sidebar-accent-foreground: #f7f5ec;
+  --sidebar-border: #262626;
+  --sidebar-ring: #d4ff2e;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Black", "Arial Black", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* One consistent, high-contrast focus treatment across links, buttons and
+     inputs, so the marketplace stays keyboard-navigable end to end. */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+    border-radius: 0;
+  }
+
+  ::selection {
+    background: var(--forest);
+    color: #000;
+  }
+}
+
+@layer components {
+  /* Horizontal product rail: snaps on touch, hides the scrollbar chrome but
+     stays scrollable by wheel, drag, and keyboard. */
+  .rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail > * {
+    scroll-snap-align: start;
+    flex: none;
+  }
+
+  /* Edge-to-edge on mobile: the rail bleeds past the page gutter so cards look
+     like they continue off-screen instead of stopping at a hard margin. */
+  .rail-bleed {
+    margin-inline: calc(var(--rail-gutter, 1rem) * -1);
+    padding-inline: var(--rail-gutter, 1rem);
+  }
+
+  /* Halftone wash behind hero / ecosystem panels. Grid-locked dots, never a
+     radial glow - the print system has no soft light in it. */
+  .spark-field {
+    background-image: radial-gradient(#d4ff2e 1px, transparent 1px);
+    background-size: 8px 8px;
+    background-position: 0 0;
+    opacity: 1;
+  }
+
+  /* The same field inverted, for the acid panels where acid dots vanish. */
+  .spark-field-ink {
+    background-image: radial-gradient(rgb(10 10 10 / 0.22) 1px, transparent 1px);
+    background-size: 8px 8px;
+    background-position: 0 0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Product titles clamp so card heights stay on a grid. */
+  .clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.story-link {
+  position: relative;
+  display: inline-block;
+}
+.story-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.story-link:hover::after,
+.story-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Deal spark shimmer - on the flash-deal marker only. */
+@keyframes spark-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+}
+
+.animate-spark {
+  animation: spark-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rail {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   NaijaDeals landing page: acid-on-black screen-print system.
+
+   Flat, high contrast, mechanical. Hard 1px rules, halftone dot fields and a
+   single fixed grain overlay. No glass, no glow, no gradients in the chrome -
+   the only gradients here are masks that fade a texture out.
+   ========================================================================== */
+
+@theme {
+  /* Surfaces */
+  --color-void: #0a0a0a;
+  --color-void-deep: #050505;
+  --color-print: #111111;
+  --color-well: #161616;
+  --color-hairline: #262626;
+
+  /* Acid is structural: full-bleed blocks and hard borders, not decoration. */
+  --color-acid: #d4ff2e;
+  --color-acid-press: #b8e500;
+
+  /* Type */
+  --color-bone: #f7f5ec;
+  --color-ash: #8a8a82;
+
+  --font-archivo: "Archivo Black", "Arial Black", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "Silkscreen", ui-monospace, "Courier New", monospace;
+}
+
+@layer base {
+  /*
+   * The landing page owns the entire viewport background, including the
+   * overscroll gutter, without repainting the rest of the marketplace.
+   */
+  body:has(.nd-page) {
+    background-color: #0a0a0a;
+    color: #f7f5ec;
+  }
+
+  .nd-page {
+    /* Every numeral on the page is tabular, so figures line up column to column. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nd-page ::selection {
+    background: #d4ff2e;
+    color: #000000;
+  }
+
+  /* One visible focus treatment, hard-edged like everything else. */
+  .nd-page :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #d4ff2e;
+    outline-offset: 2px;
+    border-radius: 0;
+  }
+}
+
+@layer utilities {
+  /* ---- Halftone: grid-locked dot field, never blurred -------------------- */
+  .nd-halftone {
+    background-image: radial-gradient(#d4ff2e 1px, transparent 1px);
+    background-size: 8px 8px;
+    background-position: 0 0;
+  }
+
+  .nd-halftone-lg {
+    background-size: 12px 12px;
+  }
+
+  /* Densest top-right, gone by the baseline. */
+  .nd-mask-hero {
+    -webkit-mask-image: radial-gradient(
+      120% 95% at 100% 0%,
+      #000 0%,
+      #000 26%,
+      rgba(0, 0, 0, 0.35) 55%,
+      transparent 78%
+    );
+    mask-image: radial-gradient(
+      120% 95% at 100% 0%,
+      #000 0%,
+      #000 26%,
+      rgba(0, 0, 0, 0.35) 55%,
+      transparent 78%
+    );
+  }
+
+  .nd-mask-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  }
+
+  .nd-mask-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+
+  /* ---- Print grain: one fixed feTurbulence sheet above everything -------- */
+  .nd-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-repeat: repeat;
+    background-size: 220px 220px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.82%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22220%22 height=%22220%22 filter=%22url(%23n)%22/%3E%3C/svg%3E");
+  }
+
+  /* ---- Hard dashed rules (stepped, not CSS-dotted) ---------------------- */
+  .nd-dash-x {
+    background-image: repeating-linear-gradient(to right, currentColor 0 8px, transparent 8px 16px);
+  }
+
+  .nd-dash-y {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      currentColor 0 8px,
+      transparent 8px 16px
+    );
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Mechanical motion: stepping, marching, counting. Never floating.           */
+/* -------------------------------------------------------------------------- */
+
+@keyframes nd-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes nd-marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* The parcel walks the escrow chain and stops dead at the escrow node. */
+@keyframes nd-escrow-travel {
+  0% {
+    transform: translateY(0px);
+  }
+  10% {
+    transform: translateY(0px);
+  }
+  24% {
+    transform: translateY(128px);
+  }
+  54% {
+    transform: translateY(128px);
+  }
+  66% {
+    transform: translateY(256px);
+  }
+  73% {
+    transform: translateY(256px);
+  }
+  85% {
+    transform: translateY(384px);
+  }
+  100% {
+    transform: translateY(384px);
+  }
+}
+
+@keyframes nd-escrow-lock {
+  0%,
+  23% {
+    opacity: 0;
+  }
+  24%,
+  53% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes nd-escrow-node {
+  0%,
+  23% {
+    opacity: 0.35;
+  }
+  24%,
+  53% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0.35;
+  }
+}
+
+/*
+ * Motion is opt-in: guarded by `no-preference` so a reduced-motion visitor
+ * gets the static composed state (parcel locked in escrow), not a fast-
+ * forwarded animation.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .nd-marquee-track {
+    animation: nd-marquee var(--nd-marquee-duration, 46s) linear infinite;
+    animation-timing-function: linear;
+  }
+
+  .nd-marquee-track[data-direction="reverse"] {
+    animation-name: nd-marquee-reverse;
+  }
+
+  .nd-marquee-row:hover .nd-marquee-track,
+  .nd-marquee-row:focus-within .nd-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .nd-escrow-parcel {
+    animation: nd-escrow-travel 9s steps(9, end) infinite;
+  }
+
+  .nd-escrow-lock {
+    animation: nd-escrow-lock 9s steps(1, end) infinite;
+  }
+
+  .nd-escrow-held {
+    animation: nd-escrow-node 9s steps(1, end) infinite;
+  }
+}
+
+/* Static fallback: the parcel sits locked in escrow, which is the whole point. */
+.nd-escrow-parcel {
+  transform: translateY(128px);
+}
+
+.nd-escrow-lock,
+.nd-escrow-held {
+  opacity: 1;
+}
+
+/* Frame card: the acid plate wipes open behind the artwork on hover, the same
+   mechanic as the escrow parcel - a hard edge moving, never a fade. */
+.nd-card-reveal {
+  clip-path: ellipse(100% 0% at 50% 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nd-card-reveal {
+    transition: clip-path 0.35s linear;
+  }
+
+  .group:hover .nd-card-reveal,
+  .group:focus-within .nd-card-reveal {
+    clip-path: ellipse(150% 105% at 50% 0);
+  }
+}
+
+/* The media plate is cut to the same outline as the frame, so the bottom-right
+   shelf stays empty for the label instead of showing artwork behind it. */
+.nd-frame-clip {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 89.25%, 64.75% 89.25%, 56.5% 98.25%, 0% 98.25%);
+}
+
+/* ---------------------------------------------------------------------------
+   Acid panel safety net.
+
+   The marketplace was written for bone type on deep green. On an acid panel
+   that combination is unreadable, so every text utility inside a solid accent
+   block is forced back to black here rather than in three hundred class
+   strings. Attribute matching catches the opacity variants (text-ink/70 and
+   friends) too. These rules sit outside every layer so they win on the
+   cascade, not on specificity.
+
+   A nested block that is deliberately dark inside an accent panel opts out with
+   `.on-dark`.
+   --------------------------------------------------------------------------- */
+
+.bg-forest.text-ink,
+.bg-forest-deep.text-ink,
+.bg-spark.text-ink,
+.bg-primary.text-ink,
+.bg-accent.text-ink,
+:is(.bg-forest, .bg-forest-deep, .bg-spark, .bg-spark-deep, .bg-primary, .bg-accent)
+  :is(
+    [class*="text-ink"],
+    [class*="text-foreground"],
+    [class*="text-muted-foreground"],
+    [class*="text-card-foreground"],
+    [class*="text-forest"],
+    [class*="text-spark"],
+    [class*="text-primary"],
+    [class*="text-accent"]
+  ):not(.on-dark):not(.on-dark *) {
+  color: #0a0a0a;
+}
+
+:is(.bg-forest, .bg-forest-deep, .bg-spark, .bg-spark-deep, .bg-primary, .bg-accent)
+  :is([class*="text-muted-foreground"], [class*="text-ink-soft"]):not(.on-dark):not(.on-dark *) {
+  color: rgb(10 10 10 / 0.72);
+}
+
+:is(.bg-forest, .bg-forest-deep, .bg-spark, .bg-spark-deep, .bg-primary, .bg-accent)
+  :is(
+    [class*="border-border"],
+    [class*="border-input"],
+    [class*="border-forest"],
+    [class*="border-ink"]
+  ):not(.on-dark):not(.on-dark *) {
+  border-color: rgb(10 10 10 / 0.28);
+}
+
+/* Stars and icon fills follow the same rule. */
+:is(.bg-forest, .bg-forest-deep, .bg-spark, .bg-spark-deep, .bg-primary, .bg-accent)
+  :is(.fill-spark, .fill-forest):not(.on-dark):not(.on-dark *) {
+  fill: #0a0a0a;
+}
